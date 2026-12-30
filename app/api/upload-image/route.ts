@@ -1,7 +1,12 @@
 import { put, del } from "@vercel/blob";
 import { NextRequest, NextResponse } from "next/server";
+import { isAdmin } from "@/lib/admin";
 
 export async function POST(request: NextRequest) {
+  if (!(await isAdmin())) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+
   try {
     const formData = await request.formData();
     const file = formData.get("file") as File;
@@ -24,6 +29,10 @@ export async function POST(request: NextRequest) {
 }
 
 export async function DELETE(request: NextRequest) {
+  if (!(await isAdmin())) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+
   try {
     const { url } = await request.json();
 
