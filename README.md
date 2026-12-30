@@ -1,20 +1,20 @@
 # Style Street
 
-A full-stack e-commerce storefront for streetwear. Built with Next.js App Router, featuring Google OAuth, a persistent cart, an admin dashboard, and a full order management flow.
+A full-stack e-commerce storefront for streetwear. Built with Next.js App Router, featuring Google OAuth, a persistent basket, an admin dashboard and a full order management flow.
 
-**[Live Demo](https://style-street-psi.vercel.app)**
+**[Live demo](https://style-street-psi.vercel.app)**
 
 ---
 
 ## Features
 
-- **Product catalogue** — browse and filter by category and badge (New, Hot)
-- **Shopping cart** — persisted in localStorage via Zustand, survives page refreshes
-- **Checkout** — place orders with shipping details, authenticated users only
-- **Order history** — users can view past orders from their profile
-- **Google OAuth** — sign in with Google, role-based access control (user / admin)
-- **Admin dashboard** — create, edit, and delete products; manage order statuses; upload product images
-- **Image uploads** — product images stored on Vercel Blob
+- **Product catalogue**: browse and filter by category and badge (New, Hot)
+- **Shopping basket**: saved in localStorage with Zustand, so it survives page refreshes
+- **Checkout**: place orders with delivery details (signed-in users only)
+- **Order history**: users can view past orders from their profile
+- **Google OAuth**: sign in with Google, with separate user and admin roles
+- **Admin dashboard**: create, edit and delete products, manage order statuses and upload product images
+- **Image uploads**: product images stored on Vercel Blob
 
 ## Tech Stack
 
@@ -43,7 +43,7 @@ A full-stack e-commerce storefront for streetwear. Built with Next.js App Router
 ### Installation
 
 ```bash
-git clone https://github.com/your-username/style-street.git
+git clone https://github.com/jshy0/style-street.git
 cd style-street
 npm install
 ```
@@ -107,8 +107,8 @@ app/
 └── api/auth/           # NextAuth route handler
 
 components/             # Shared UI components
-store/cart.ts           # Zustand cart store
-lib/                    # Database client, auth helpers, utilities
+store/cart.ts           # Zustand basket store
+lib/                    # Database client, auth helpers and utilities
 db/schema.ts            # Drizzle schema
 auth.ts                 # NextAuth config
 ```
