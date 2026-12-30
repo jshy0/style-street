@@ -3,8 +3,17 @@
 import { db } from "@/lib/db";
 import { orders, orderItems } from "@/db/schema";
 import { eq, desc } from "drizzle-orm";
+import { requireAdmin } from "@/lib/admin";
+
+const ORDER_STATUSES = ["pending", "processing", "shipped", "delivered"];
 
 export async function updateOrderStatus(orderId: number, status: string) {
+  await requireAdmin();
+
+  if (!ORDER_STATUSES.includes(status)) {
+    throw new Error("Invalid order status");
+  }
+
   return await db
     .update(orders)
     .set({ status })
